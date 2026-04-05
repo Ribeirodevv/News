@@ -1,2 +1,4 @@
-@import url(global.css);
+@import url(/styles/global.css);
 @import url(/styles/header.css);
+@import url(/styles/utility.css);
+@import url(/styles/sections.css);
