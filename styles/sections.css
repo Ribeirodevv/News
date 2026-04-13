@@ -34,7 +34,7 @@
 section header {
 	border-top: 1px, solid, var(--stroke-color);
 	padding-block: 12px, 24px;
-
+	margin-bottom: 26px;
 	font: var(--text-span);
 
 	a {
