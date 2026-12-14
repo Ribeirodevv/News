@@ -1,25 +1,39 @@
+/* Cabeçalho, navegação e busca. */
 #primary {
-    padding-block: 20px;
-
-    div{
-        display:flex;
-        align-items: center;
-        gap: 8px
-    }
-
-    /* nesting css */
-    div:nth-child(2){
-        margin-inline: auto;
-    }
-
-    div:nth-child(3){
-        justify-self: end;
-    }
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 16px; min-height: 84px; border-bottom: 1px solid var(--stroke-color);
 }
-
-#secondary{
-    padding-block: 14px;
-    border: solid 1px var(--stroke-color);
-    border-inline: none;
-    justify-content: space-between;
+.menu-toggle, .search-form button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; cursor: pointer;
+}
+.menu-toggle:hover, .search-form button:hover { background: var(--surface-color); }
+.menu-toggle img, .search-form img { width: 20px; height: 20px; }
+.brand img { width: 170px; max-height: 48px; object-fit: contain; }
+.search-form {
+  justify-self: end; display: flex; align-items: center; gap: 4px;
+  width: min(100%, 260px); padding: 3px 6px 3px 12px;
+  border: 1px solid var(--stroke-color); border-radius: 8px; background: var(--surface-color);
+}
+.search-form input {
+  width: 100%; min-width: 0; color: var(--text-color-primary);
+  border: 0; outline: 0; background: transparent;
+}
+.search-form input::placeholder { color: var(--text-color-secondary); }
+#secondary {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; padding-block: 16px; border-bottom: 1px solid var(--stroke-color);
+  overflow-x: auto; scrollbar-width: thin;
+}
+#secondary a { flex: 0 0 auto; color: var(--text-color-secondary); font-size: .85rem; font-weight: 600; }
+#secondary a:hover, #secondary a[aria-current="true"] { color: var(--brand-color-light); }
+@media (max-width: 700px) {
+  #primary { min-height: 72px; grid-template-columns: 1fr auto; }
+  .brand { grid-column: 2; grid-row: 1; }
+  .brand img { width: 138px; }
+  .menu-toggle { grid-column: 1; grid-row: 1; justify-self: start; }
+  .menu-toggle span { display: none; }
+  .search-form { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; width: 100%; margin-bottom: 12px; }
+  #secondary { display: none; flex-wrap: wrap; justify-content: flex-start; padding-block: 14px; }
+  #secondary.is-open { display: flex; }
 }

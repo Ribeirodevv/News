@@ -6,44 +6,53 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal de Notícias</title>
-    <link rel="stylesheet" href="/styles/index.css">
+    <meta name="description" content="TechNews: notícias, tendências e novidades sobre tecnologia, inteligência artificial e inovação.">
+    <meta name="theme-color" content="#0f172a">
+    <title>TechNews | Portal de Tecnologia</title>
+    <link rel="stylesheet" href="./styles/index.css">
+    <script src="./scripts/app.js" defer></script>
     <!-- Fontes -->
     <link href="https://fonts.googleapis.com/css2?family=Alice&family=Archivo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
     <header class="conteiner">
     <nav id="primary" class="grid grid-flow-col">
-        <div>
-            <img src="/assets/icons/List.svg" alt="Icone de menu">
-            <strong>Menu</strong>
-        </div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="secondary" aria-expanded="false">
+            <img src="./assets/icons/List.svg" alt="" aria-hidden="true">
+            <span>Menu</span>
+        </button>
 
-        <div>
-            <img src="/assets/Logo.svg" alt="TechNews logo">
-        </div>
+        <a class="brand" href="./index.html" aria-label="TechNews - página inicial">
+            <img src="./assets/Logo.svg" alt="TechNews">
+        </a>
 
-        <div>
-            <strong>Buscar</strong>
-            <img src="/assets/icons/MagnifyingGlass.svg" alt="Buscar">
-        </div>
+        <form class="search-form" id="search-form" role="search">
+            <label class="visually-hidden" for="search-input">Buscar notícias</label>
+            <input id="search-input" name="q" type="search" placeholder="Buscar notícias..." autocomplete="off">
+            <button type="submit" aria-label="Buscar notícias">
+                <img src="./assets/icons/MagnifyingGlass.svg" alt="" aria-hidden="true">
+            </button>
+        </form>
     </nav>
 
     <nav id="secondary" class="grid grid-flow-col">
-        <a href="#">Inteligência Artificial</a>
-        <a href="#">Blockchain</a>
-        <a href="#">Hologramas</a>
-        <a href="#">Internet</a>
-        <a href="#">Vestíveis</a>
-        <a href="#">Realidade Aumentada</a>
-        <a href="#">Realidade  Virtual</a>
+        <a href="#" data-category="Inteligência Artificial">Inteligência Artificial</a>
+        <a href="#" data-category="Blockchain">Blockchain</a>
+        <a href="#" data-category="Hologramas">Hologramas</a>
+        <a href="#" data-category="Internet">Internet</a>
+        <a href="#" data-category="Vestíveis">Vestíveis</a>
+        <a href="#" data-category="Realidade Aumentada">Realidade Aumentada</a>
+        <a href="#">Realidade Virtual</a>
     </nav>
 </header>
 
-    <Main class="grid conteiner">
-        <section id="featurend" class="grid grid-flow-col gap-16">
+    <p class="search-status" id="search-status" aria-live="polite"></p>
+
+    <main class="grid conteiner" id="conteudo-principal">
+        <section id="featured" class="grid grid-flow-col gap-16">
             <figure class="card">
-                <img src="assets/img/Image 01.png" alt="">
+                <img src="./assets/img/Image 01.png" alt="">
             
                 <figcaption>
                     <span class="content-tag">Robótica</span>
@@ -56,44 +65,44 @@
 
          <div class="grid grid-cols-2 gap-16">
             <figure class="card">
-                <img src="assets/img/Image 02.png" alt="">
+                <img src="./assets/img/Image 02.png" alt="">
 
                 <figcaption>
                     <span class="content-tag">Hologramas</span>
-                    <h3 class=".text-lg">
+                    <h3 class="text-lg">
                         Novo Smartphone Projetor 3D chega ao mercado, transformando a forma como vemos nossas telas!
                     </h3>
                 </figcaption>
             </figure>
 
             <figure class="card">
-                <img src="assets/img/Image 03.png" alt="">
+                <img src="./assets/img/Image 03.png" alt="">
 
                 <figcaption>
                     <span class="content-tag">Internet</span>
-                    <h3 class=".text-lg">
+                    <h3 class="text-lg">
                         Tecnologia 6G chega às metrópoles brasileiras, promete....
                     </h3>
                 </figcaption>
             </figure>
 
             <figure class="card">
-                <img src="assets/img/Image 04.png" alt="">
+                <img src="./assets/img/Image 04.png" alt="">
 
                 <figcaption>
                     <span class="content-tag">Vestíveis</span>
-                    <h3 class=".text-lg">
+                    <h3 class="text-lg">
                         Empresa lança relógio inteligente capaz de monitorar a saúde me...
                     </h3>
                 </figcaption>
             </figure>
 
             <figure class="card">
-                <img src="assets/img/Image 05.png" alt="">
+                <img src="./assets/img/Image 05.png" alt="">
 
                 <figcaption>
                     <span class="content-tag">Realidade Virtual</span>
-                    <h3 class=".text-lg">
+                    <h3 class="text-lg">
                         Escolas adotam a tecnologia VR para proporcionar experiênci...
                     </h3>
                 </figcaption>
@@ -113,27 +122,27 @@
             <div class="grid gap-16">
                 <figure>
                     <span class="content-tag">Veículos</span>
-                    <img src="/assets/img/Image 06.png" alt="#">
+                    <img src="./assets/img/Image 06.png" alt="">
                     <p>Protótipo de veículo voador é apresentado, 
                         marcando o início da era dos transportes aére...</p>
                 </figure>
 
                 <figure>
                     <span class="content-tag">Hologramas</span>
-                    <img src="/assets/img/Image 07.png" alt="#">
+                    <img src="./assets/img/Image 07.png" alt="">
                     <p>Plataforma de videoconferência apresenta nova função de hologramas,
                          tornan...</p>
                 </figure>
 
                 <figure>
                     <span class="content-tag">Realidade Virtual</span>
-                    <img src="/assets/img/Image 08.png" alt="#">
+                    <img src="./assets/img/Image 08.png" alt="">
                     <p>Nova geração de consoles de videogame é lançada, trazendo gráficos ultra-realistas e expe...</p>
                 </figure>
 
                 <figure>
                     <span class="content-tag">Internet</span>
-                    <img src="/assets/img/Image 09.png" alt="#">
+                    <img src="./assets/img/Image 09.png" alt="">
                     <p>Projeto busca oferecer internet de alta velocidade em áreas remotas através de satélites.</p>
                 </figure>
             </div>
@@ -163,7 +172,7 @@
                         </p>
                     </div>
                     <div>
-                        <img src="/assets/img/Image 10.png" alt="">
+                        <img src="./assets/img/Image 10.png" alt="">
                     </div>
                 </article>
 
@@ -178,7 +187,7 @@
                         </p>
                     </div>
                     <div>
-                        <img src="/assets/img/Image 11.png" alt="">
+                        <img src="./assets/img/Image 11.png" alt="">
                     </div>
                 </article>
 
@@ -195,7 +204,7 @@
                         </p>
                     </div>
                     <div>
-                        <img src="/assets/img/Image 12.png" alt="">
+                        <img src="./assets/img/Image 12.png" alt="">
                     </div>
                 </article>
 
@@ -212,7 +221,7 @@
                         </p>
                     </div>
                     <div>
-                        <img src="/assets/img/Image 13.png" alt="">
+                        <img src="./assets/img/Image 13.png" alt="">
                     </div>
                 </article>
 
@@ -221,7 +230,7 @@
 
         <aside>
             <div id="ads">
-                <img src="/assets/img/Ads.png" alt="">
+                <img src="./assets/img/Ads.png" alt="">
             </div>
 
             <section id="more">
@@ -239,7 +248,7 @@
                     <article class="grid grid-flow-col gap-16">
 
                         <div>
-                            <img src="/assets/img/Image 14.png" alt="">
+                            <img src="./assets/img/Image 14.png" alt="">
                         </div>
 
                         <div>
@@ -254,7 +263,7 @@
                     <article class="grid grid-flow-col gap-16">
 
                         <div>
-                            <img src="/assets/img/Image 15.png" alt="">
+                            <img src="./assets/img/Image 15.png" alt="">
                         </div>
 
                         <div>
@@ -270,7 +279,7 @@
                     <article class="grid grid-flow-col gap-16">
 
                         <div>
-                            <img src="/assets/img/Image 16.png" alt="">
+                            <img src="./assets/img/Image 16.png" alt="">
                         </div>
 
                         <div>
@@ -286,7 +295,7 @@
                     <article class="grid grid-flow-col gap-16">
 
                         <div>
-                            <img src="/assets/img/Image 17.png" alt="">
+                            <img src="./assets/img/Image 17.png" alt="">
                         </div>
 
                         <div>
@@ -302,7 +311,7 @@
                     <article class="grid grid-flow-col gap-16">
 
                         <div>
-                            <img src="/assets/img/Image 18.png" alt="">
+                            <img src="./assets/img/Image 18.png" alt="">
                         </div>
 
                         <div>
@@ -317,6 +326,6 @@
                 </div>
             </section>
         </aside>
-    </Main>
+    </main>
 </body>
 </html>
