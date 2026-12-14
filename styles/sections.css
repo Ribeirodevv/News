@@ -1,114 +1,72 @@
-#featurend {
-	grid-area: featured;
-
-	img {
-		height: 100%;
-		object-fit: cover;
-	}
+/* Composição das seções editoriais e dos cards. */
+main {
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, .85fr);
+  grid-template-areas: "featured featured" "weekly weekly" "ai aside";
+  align-items: start; column-gap: 32px; row-gap: 64px;
 }
-
-.card {
-	position: relative;
-	border-radius: 4px;
-	overflow: hidden;
-
-	figcaption {
-		position: absolute;
-		bottom: 0;
-		padding: 24px;
-
-		h2 {
-			margin-top: 8px;
-		}
-
-		&:has(.text-lg) {
-			padding: 12px;
-		}
-	}
+#featured { grid-area: featured; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+#featured > .card { min-height: 420px; }
+#featured > .card img { height: 100%; }
+.card { position: relative; min-width: 0; overflow: hidden; border-radius: 8px; background: var(--surface-color); }
+.card img { width: 100%; height: 190px; object-fit: cover; }
+.card figcaption { position: absolute; inset: auto 0 0; z-index: 1; padding: 20px; }
+.card h2, .card h3 { margin: 10px 0 0; text-wrap: pretty; }
+.card::after {
+  content: ""; position: absolute; inset: 30% 0 0;
+  background: linear-gradient(180deg, transparent, #020617 95%); pointer-events: none;
 }
-
-.card::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	top: 50%;
-	background: linear-gradient(180deg, transparent 0%, #020617 100%);
+section > header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-block: 16px; margin-bottom: 22px;
+  border-top: 1px solid var(--stroke-color); font: var(--h3);
 }
-
-section header {
-	border-top: 1px, solid, var(--stroke-color);
-	padding-block: 12px, 24px;
-	margin-bottom: 26px;
-	font: var(--text-span);
-
-	a {
-		justify-self: end;
-		align-items: center;
-		gap: 8px;
-
-		span {
-			background-image: url(/assets/icons/ArrowRight-hover.svg);
-			width: 16px;
-			height: 16px;
-		}
-	}
+section > header h3 { margin: 0; }
+section > header a { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: .85rem; }
+section > header a span {
+  width: 16px; height: 16px; background: center / contain no-repeat url("../assets/icons/ArrowRight-hover.svg");
 }
-
-#weekly {
-	grid-area: weekly;
-
-	& > div {
-		grid-template-columns: repeat(4, 292px);
-	}
-
-	img {
-		height: 160px;
-	}
-
-	figure {
-		position: relative;
-
-		.content-tag {
-			position: absolute;
-			top: 8px;
-			left: 8px;
-		}
-
-		p {
-			margin-top: 8px;
-			font-weight: 800;
-		}
-	}
+#weekly { grid-area: weekly; }
+#weekly > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#weekly figure { position: relative; min-width: 0; margin: 0; }
+#weekly img { width: 100%; height: 160px; border-radius: 6px; object-fit: cover; }
+#weekly .content-tag { position: absolute; top: 8px; left: 8px; }
+#weekly p { margin: 10px 0 0; font-weight: 700; }
+#ai { grid-area: ai; }
+#ai > div { display: grid; gap: 24px; }
+#ai article { grid-template-columns: minmax(0, 1fr) 144px; align-items: start; gap: 18px; }
+#ai article h3 { margin: 8px 0 6px; }
+#ai article p { margin-bottom: 0; color: var(--text-color-secondary); }
+#ai article img { width: 144px; aspect-ratio: 1; border-radius: 6px; object-fit: cover; }
+aside { grid-area: aside; min-width: 0; }
+#ads img { width: 100%; border-radius: 8px; }
+#more { margin-top: 32px; }
+#more > div { display: grid; gap: 18px; }
+#more article { grid-template-columns: 76px minmax(0, 1fr); align-items: start; gap: 12px; }
+#more article img { width: 76px; aspect-ratio: 1; border-radius: 6px; object-fit: cover; }
+#more article h3 { margin: 8px 0 0; font-size: .9rem; }
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "featured" "weekly" "ai" "aside"; row-gap: 48px; }
+  #featured > .card { min-height: 360px; }
 }
-
-#ai {
-	grid-area: ai;
-
-	img {
-		width: 176px;
-		aspect-ratio: 1 / 1;
-		object-fit: cover;
-	}
-
-	h3 {
-		margin-block: 8px 4px;
-	}
+@media (max-width: 620px) {
+  .conteiner { width: min(100% - 28px, 1280px); }
+  main { margin-block: 24px 44px; row-gap: 38px; }
+  #featured { grid-template-columns: 1fr; }
+  #featured > .card { min-height: 300px; }
+  #featured > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #featured > div .card img { height: 150px; }
+  #featured > div .card figcaption { padding: 10px; }
+  #featured > div .card h3 { font-size: .8rem; }
+  #weekly > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  #weekly img { height: 130px; }
+  #ai article { grid-template-columns: minmax(0, 1fr) 104px; gap: 12px; }
+  #ai article img { width: 104px; }
+  #ai article h3 { font-size: .95rem; }
+  #ai article p { font-size: .8rem; }
 }
-
-aside {
-	grid-area: aside;
-}
-
-#more {
-	margin-top: 32px;
-
-	h3 {
-		margin-top: 8px;
-	}
-
-	img {
-		width: 72px;
-		aspect-ratio: 1 / 1;
-		object-fit: cover;
-	}
+@media (max-width: 390px) {
+  #featured > div { grid-template-columns: 1fr; }
+  #featured > div .card img { height: 180px; }
+  #ai article { grid-template-columns: 1fr; }
+  #ai article img { width: 100%; aspect-ratio: 16 / 9; }
 }
